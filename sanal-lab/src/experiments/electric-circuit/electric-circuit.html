@@ -1,0 +1,96 @@
+<style>
+.palette-btn {
+  width: 100%;
+  padding: 7px 10px;
+  font-size: 11px;
+  font-family: inherit;
+  text-align: left;
+  border: 0.5px solid var(--color-border-mid);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-secondary);
+  color: var(--color-text-muted);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.palette-btn:hover { background: var(--color-bg-tertiary); color: var(--color-text); }
+.palette-btn.active { background: var(--color-blue-bg); color: var(--color-blue-text); border-color: var(--color-blue); }
+</style>
+
+<div class="sim-row">
+  <div class="controls">
+    <div class="section-label">Araçlar</div>
+    <button class="palette-btn active" data-mode="select">↖ Seç / Taşı</button>
+    <button class="palette-btn" data-mode="place-wire">— Tel</button>
+    <button class="palette-btn" data-mode="place-resistor">⌇ Direnç</button>
+    <button class="palette-btn" data-mode="place-battery">⊣ Pil</button>
+    <button class="palette-btn" data-mode="place-switch">⊿ Anahtar</button>
+    <button class="palette-btn" data-mode="place-bulb">◎ Ampul</button>
+    <button class="palette-btn" data-mode="place-ammeter">Ⓐ Ampermetre</button>
+    <button class="palette-btn" data-mode="place-voltmeter">Ⓥ Voltmetre</button>
+    <button class="btn btn-reset" id="ec-clear" style="margin-top:8px">↺ Temizle</button>
+
+    <div class="theory-box" style="margin-top:12px;font-size:10px;line-height:2">
+      <span style="font-weight:500">Sağ tık</span> → ekle / sil<br>
+      <span style="font-weight:500">Sürükle</span> → taşı<br>
+      <span style="font-weight:500">Anahtara tıkla</span> → aç/kapat<br>
+      <span style="font-weight:500">Delete</span> → seçiliyi sil<br>
+      <span style="font-weight:500">Esc</span> → iptal
+    </div>
+
+    <div id="ec-prop-panel" style="display:none;margin-top:10px">
+      <div class="section-label">Seçili: <span id="ec-prop-type"></span></div>
+      <div id="ec-prop-value-wrap" style="margin-top:8px">
+        <div class="param-label">Değer: <span class="param-val" id="ec-prop-val-display">—</span></div>
+        <input type="range" id="ec-prop-slider" min="1" max="1000" value="100">
+      </div>
+    </div>
+  </div>
+
+  <div class="canvas-area" style="flex-direction:column;align-items:flex-start;gap:6px">
+    <div id="ec-status" style="font-size:10px;color:var(--color-text-faint);letter-spacing:0.5px;padding-left:2px">
+      Hazır — sağ tık ile eleman ekle, anahtara tıkla devre kapat
+    </div>
+    <canvas id="ec-canvas"
+      style="border:0.5px solid var(--color-border);border-radius:var(--radius-md);cursor:crosshair;display:block;width:100%;height:100%">
+    </canvas>
+  </div>
+</div>
+
+<div class="data-row">
+  <div class="data-cell">
+    <div class="data-name">Gerilim</div>
+    <div class="data-val" id="ec-d-v">— <span class="data-unit">V</span></div>
+  </div>
+  <div class="data-cell">
+    <div class="data-name">Akım</div>
+    <div class="data-val" id="ec-d-i">— <span class="data-unit">A</span></div>
+  </div>
+  <div class="data-cell">
+    <div class="data-name">Direnç</div>
+    <div class="data-val" id="ec-d-r">— <span class="data-unit">Ω</span></div>
+  </div>
+  <div class="data-cell">
+    <div class="data-name">Güç</div>
+    <div class="data-val" id="ec-d-p">— <span class="data-unit">W</span></div>
+  </div>
+</div>
+
+<div class="graph-row">
+  <div class="formula-area" style="width:100%;border-right:none;display:flex;gap:40px;flex-wrap:wrap">
+    <div>
+      <div class="formula-title">Ohm Yasası</div>
+      <div class="formula-line">V = I · R</div>
+      <div class="formula-line">P = V · I = I²·R</div>
+    </div>
+    <div>
+      <div class="formula-title">Seri</div>
+      <div class="formula-line">R<sub>t</sub> = R₁ + R₂ + ...</div>
+      <div class="formula-sub">I aynı, V bölünür</div>
+    </div>
+    <div>
+      <div class="formula-title">Paralel</div>
+      <div class="formula-line">1/R<sub>t</sub> = 1/R₁ + 1/R₂</div>
+      <div class="formula-sub">V aynı, I bölünür</div>
+    </div>
+  </div>
+</div>

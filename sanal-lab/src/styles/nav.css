@@ -1,0 +1,106 @@
+/* =============================================
+   nav.css — Left navigation panel
+   ============================================= */
+
+.lab-nav {
+  width: 200px;
+  flex-shrink: 0;
+  border-right: 1px solid var(--color-border);
+  background: var(--color-bg-secondary);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+.nav-branch {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.nav-branch-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  letter-spacing: 1px;
+  padding: 14px 16px 10px;
+  cursor: pointer;
+  user-select: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: color 0.2s ease;
+  text-transform: uppercase;
+}
+
+.nav-branch-title::after {
+  content: '▾';
+  margin-left: auto;
+  font-size: 10px;
+  transition: transform 0.2s ease;
+  color: var(--color-text-faint);
+}
+
+.nav-branch.collapsed .nav-branch-title::after {
+  transform: rotate(-90deg);
+}
+
+.nav-branch.active .nav-branch-title {
+  color: var(--color-text);
+}
+
+.nav-exp-list {
+  list-style: none;
+  padding: 0 8px 12px 8px;
+  max-height: 500px;
+  overflow: hidden;
+  transition: max-height 0.3s ease, padding 0.3s ease, opacity 0.2s ease;
+  opacity: 1;
+}
+
+.nav-branch.collapsed .nav-exp-list {
+  max-height: 0;
+  padding-top: 0;
+  padding-bottom: 0;
+  opacity: 0;
+}
+
+.nav-exp-item {
+  font-size: 13px;
+  color: var(--color-text-muted);
+  padding: 8px 12px 8px 20px;
+  cursor: pointer;
+  border-radius: var(--radius-md);
+  transition: all 0.2s ease;
+  margin-bottom: 2px;
+  position: relative;
+  font-weight: 500;
+}
+
+.nav-exp-item:hover {
+  color: var(--color-text);
+  background: var(--color-bg-tertiary);
+  transform: translateX(4px);
+}
+
+.nav-exp-item.active {
+  color: var(--color-blue-text);
+  background: var(--color-blue-bg);
+  box-shadow: inset 3px 0 0 var(--color-blue);
+  font-weight: 600;
+}
+
+.nav-exp-item.active:hover {
+  transform: none;
+}
+
+.nav-exp-item.coming-soon {
+  opacity: 0.5;
+  cursor: default;
+  font-style: italic;
+  font-weight: 400;
+}
+
+.nav-exp-item.coming-soon:hover {
+  background: none;
+  color: var(--color-text-muted);
+  transform: none;
+}

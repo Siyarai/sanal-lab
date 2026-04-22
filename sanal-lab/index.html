@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Fizik ve kimya deneyleri için interaktif sanal laboratuvar. Serbest düşme, çarpışma, elektrik devresi simülasyonları.">
+  <meta name="theme-color" content="#3b82f6">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔬</text></svg>">
+  <title>Sanal Lab — Sanal Deney Ortamı</title>
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="src/styles/base.css">
+  <link rel="stylesheet" href="src/styles/layout.css">
+  <link rel="stylesheet" href="src/styles/components.css">
+  <link rel="stylesheet" href="src/styles/ai-panel.css">
+  <link rel="stylesheet" href="src/styles/nav.css">
+</head>
+
+<body>
+
+  <div class="lab-wrap">
+
+    <!-- Header -->
+    <header class="lab-header">
+      <span class="lab-title">🔬 Sanal Lab</span>
+      <span id="exp-badge" class="exp-badge">Deney Seçin</span>
+      <span id="branch-badge" class="branch-badge">—</span>
+      <button class="theme-toggle" id="theme-toggle" title="Tema değiştir">🌙</button>
+      <button class="nav-hamburger" id="nav-hamburger" title="Menü">☰</button>
+    </header>
+
+    <!-- Body -->
+    <div class="lab-body">
+
+      <!-- Sol: Navigasyon -->
+      <nav class="lab-nav" id="lab-nav">
+        <div class="nav-branch active" data-branch="fizik">
+          <div class="nav-branch-title">⚡ Fizik</div>
+          <ul class="nav-exp-list" id="nav-fizik"></ul>
+        </div>
+        <div class="nav-branch" data-branch="kimya">
+          <div class="nav-branch-title">⚗️ Kimya</div>
+          <ul class="nav-exp-list" id="nav-kimya">
+            <li class="nav-exp-item coming-soon">Deneyler yakında...</li>
+          </ul>
+        </div>
+      </nav>
+
+      <!-- Orta: Deney Alanı -->
+      <main class="experiment-area" id="experiment-area">
+        <!-- Deney modülleri buraya dinamik yüklenir -->
+        <div class="loading-state" id="loading-state">
+          <div class="loading-spinner"></div>
+          <span class="loading-text">Deney yükleniyor…</span>
+        </div>
+      </main>
+
+      <!-- Sağ: AI Öğretmen Paneli -->
+      <aside class="ai-panel">
+        <div class="ai-header">
+          <div class="ai-dot"></div>
+          AI Öğretmen
+          <span class="ai-soon">Yakında</span>
+        </div>
+        <div class="ai-body">
+          <div class="ai-icon">🤖</div>
+          <p class="ai-desc">
+            AI öğretmen burada olacak.<br><br>
+            Cevap vermek yerine sorular<br>
+            sorarak öğrenmene yardımcı<br>
+            olacak.
+          </p>
+        </div>
+        <div class="ai-footer">
+          <div class="ai-input-row">
+            <input class="ai-input" placeholder="Soru sor..." disabled>
+            <button class="ai-send" disabled>↵</button>
+          </div>
+        </div>
+      </aside>
+
+    </div>
+  </div>
+
+  <!-- Kütüphaneler -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
+
+  <!-- Core -->
+  <script src="src/core/experiment-loader.js"></script>
+
+  <!-- Deneyler -->
+  <script src="src/experiments/free-fall/free-fall.js"></script>
+  <script src="src/experiments/electric-circuit/electric-circuit.js"></script>
+  <script src="src/experiments/collisions/collisions.js"></script>
+
+  <!-- Başlat -->
+  <script src="src/core/main.js"></script>
+
+</body>
+
+</html>

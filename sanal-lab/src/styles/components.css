@@ -1,0 +1,286 @@
+/* =============================================
+   components.css — Shared UI components
+   ============================================= */
+
+/* --- Badges --- */
+.exp-badge {
+  font-size: 12px;
+  padding: 4px 12px;
+  border-radius: var(--radius-lg);
+  background: var(--color-blue-bg);
+  color: var(--color-blue-text);
+  border: 1px solid var(--color-blue);
+  font-weight: 500;
+  box-shadow: var(--shadow-sm);
+}
+
+/* --- Buttons --- */
+.btn {
+  width: 100%;
+  padding: 10px 14px;
+  font-size: 13px;
+  font-family: inherit;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.2s ease;
+  letter-spacing: 0.5px;
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-sm);
+}
+
+.btn:hover:not(:disabled) { 
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+.btn:active:not(:disabled) { 
+  transform: translateY(1px); 
+  box-shadow: var(--shadow-sm);
+}
+
+.btn:disabled { 
+  opacity: 0.5; 
+  cursor: not-allowed; 
+  transform: none; 
+  box-shadow: none;
+}
+
+.btn-start {
+  background: var(--color-green);
+  color: #fff;
+  border-color: transparent;
+}
+.btn-start:hover:not(:disabled) {
+  background: var(--color-green-text);
+}
+
+.btn-reset {
+  background: var(--color-bg-secondary);
+  color: var(--color-text);
+}
+.btn-reset:hover:not(:disabled) {
+  background: var(--color-border);
+}
+
+/* --- Toggle Button --- */
+.toggle-btn {
+  width: 100%;
+  padding: 8px 12px;
+  font-size: 12px;
+  font-weight: 500;
+  font-family: inherit;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-secondary);
+  color: var(--color-text-muted);
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.2s ease;
+}
+
+.toggle-btn:hover {
+  background: var(--color-bg-tertiary);
+  color: var(--color-text);
+}
+
+.toggle-btn.active {
+  background: var(--color-amber-bg);
+  color: var(--color-amber-text);
+  border-color: var(--color-amber);
+  box-shadow: 0 0 0 2px rgba(var(--color-amber-rgb), 0.2);
+}
+
+/* --- Section Label --- */
+.section-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--color-text-faint);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--color-border);
+  margin-bottom: 4px;
+}
+
+/* --- Param Row --- */
+.param-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.param-label {
+  font-size: 11px;
+  color: var(--color-text-muted);
+}
+
+.param-val {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-text);
+}
+
+input[type="range"] {
+  width: 100%;
+  margin: 2px 0;
+  accent-color: var(--color-blue);
+}
+
+/* --- Theory Box --- */
+.theory-box {
+  background: var(--color-bg-secondary);
+  border-radius: var(--radius-md);
+  padding: 8px 10px;
+  font-size: 11px;
+  color: var(--color-text-muted);
+  line-height: 1.9;
+}
+
+.theory-val {
+  color: var(--color-text);
+  font-weight: 500;
+}
+
+/* --- Data Row (metric bar) --- */
+.data-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-top: 0.5px solid var(--color-border);
+  flex-shrink: 0;
+}
+
+.data-cell {
+  padding: 10px 14px;
+  border-right: 0.5px solid var(--color-border);
+}
+
+.data-cell:last-child {
+  border-right: none;
+}
+
+.data-name {
+  font-size: 10px;
+  color: var(--color-text-faint);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.data-val {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--color-text);
+  margin-top: 2px;
+}
+
+.data-unit {
+  font-size: 10px;
+  color: var(--color-text-faint);
+}
+
+/* --- Impact Bar --- */
+.impact-bar {
+  padding: 8px 16px;
+  font-size: 11px;
+  font-weight: 500;
+  background: var(--color-red-bg);
+  color: var(--color-red-text);
+  border-top: 0.5px solid var(--color-red);
+  display: none;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+/* --- Controls Sidebar --- */
+.controls {
+  width: 190px;
+  padding: 14px;
+  border-right: 0.5px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  flex-shrink: 0;
+  overflow-y: auto;
+}
+
+/* --- Canvas Area --- */
+.canvas-area {
+  flex: 1;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+}
+
+/* --- Sim Row --- */
+.sim-row {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+/* --- Graph Row --- */
+.graph-row {
+  display: flex;
+  border-top: 0.5px solid var(--color-border);
+  flex-shrink: 0;
+}
+
+.graph-area {
+  flex: 1;
+  padding: 12px;
+  border-right: 0.5px solid var(--color-border);
+}
+
+/* --- Formula Area --- */
+.formula-area {
+  width: 180px;
+  padding: 12px;
+  font-size: 11px;
+  color: var(--color-text-muted);
+  line-height: 2;
+  flex-shrink: 0;
+}
+
+.formula-title {
+  font-size: 10px;
+  color: var(--color-text-faint);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.formula-line {
+  color: var(--color-text);
+  font-weight: 500;
+}
+
+.formula-sub {
+  font-size: 10px;
+  color: var(--color-text-faint);
+}
+
+.legend-dot {
+  display: inline-block;
+  width: 10px;
+  height: 2px;
+  vertical-align: middle;
+  margin-right: 4px;
+}
+
+/* --- Mode Buttons --- */
+.mode-btn {
+  flex: 1;
+  padding: 5px 4px;
+  font-size: 10px;
+  font-family: inherit;
+  border: 0.5px solid var(--color-border-mid);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-secondary);
+  color: var(--color-text-muted);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.mode-btn:hover { background: var(--color-bg-tertiary); color: var(--color-text); }
+.mode-btn.active { background: var(--color-blue-bg); color: var(--color-blue-text); border-color: var(--color-blue); }

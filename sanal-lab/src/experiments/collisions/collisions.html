@@ -1,0 +1,122 @@
+<div class="sim-row">
+  <div class="controls">
+    <div class="section-label">Nesne Ekle</div>
+    
+    <div class="param-row" style="margin-bottom: 4px;">
+      <button class="btn btn-start" id="col-add-box" style="width: 48%; font-size: 11px;">Kare Ekle 🧊</button>
+      <button class="btn btn-start" id="col-add-circle" style="width: 48%; font-size: 11px;">Top Ekle ⚽</button>
+    </div>
+    <div class="param-row" style="margin-bottom: 16px;">
+      <button class="btn" id="col-add-ramp" style="width: 48%; font-size: 11px; background: var(--color-bg-tertiary);">Eğik Düzlem 📐</button>
+      <button class="btn" id="col-add-pulley" style="width: 48%; font-size: 11px; background: var(--color-bg-tertiary);">Makara ⚙️</button>
+    </div>
+
+    <div class="section-label">Görünüm Modu</div>
+    <div class="param-row" style="margin-bottom: 16px;">
+      <button class="btn" id="col-mode-toggle" style="width: 100%; font-size: 11px; background: var(--color-blue); color: white; border: none;">⬇️ Yandan Görünüm (Yerçekimli)</button>
+    </div>
+    
+    <div class="section-label">Ortam Özellikleri</div>
+    
+    <div class="param-row" style="margin-bottom: 12px;">
+      <div style="display: flex; justify-content: space-between;">
+        <span class="param-label">Yerçekimi (g)</span>
+        <span class="param-val" id="col-g-val">1.0</span>
+      </div>
+      <input type="range" id="col-g" min="0" max="3" step="0.1" value="1.0">
+    </div>
+    
+    <div class="param-row" style="margin-bottom: 12px;">
+      <div style="display: flex; justify-content: space-between;">
+        <span class="param-label">Esneklik (Bounciness)</span>
+        <span class="param-val" id="col-b-val">0.8</span>
+      </div>
+      <input type="range" id="col-b" min="0" max="1.2" step="0.1" value="0.8">
+    </div>
+
+    <div class="param-row" style="margin-bottom: 16px;">
+      <div style="display: flex; justify-content: space-between;">
+        <span class="param-label">Sürtünme (Friction)</span>
+        <span class="param-val" id="col-f-val">0.05</span>
+      </div>
+      <input type="range" id="col-f" min="0" max="1" step="0.05" value="0.05">
+    </div>
+
+    <div class="section-label">Eylemler</div>
+    <div class="param-row" style="margin-top: 4px;">
+      <button class="btn btn-reset" id="col-clear">Tümünü Temizle</button>
+    </div>
+    
+    <div class="section-label" style="margin-top: 16px;">Seçili Nesne</div>
+    <div id="col-selected-panel" style="display: none; background: var(--color-blue-bg); padding: 8px; border-radius: var(--radius-sm); border: 1px solid var(--color-blue);">
+      
+      <div class="param-row" style="margin-bottom: 8px; display: flex; flex-direction: row; gap: 4px;">
+        <button class="btn" id="col-sel-pin" style="padding: 6px; font-size: 11px; background: var(--color-amber); color: white; border: none; flex: 1;">📌 Sabitle</button>
+        <button class="btn" id="col-sel-delete" style="padding: 6px; font-size: 11px; background: var(--color-red); color: white; border: none; flex: 1;">🗑️ Sil</button>
+      </div>
+
+      <div class="param-row" style="margin-bottom: 8px;">
+        <span class="param-label" style="color: var(--color-blue-text);">Kütle (kg)</span>
+        <input type="number" id="col-sel-mass" class="ai-input" placeholder="Kütle" style="padding: 4px; margin-bottom: 4px;">
+      </div>
+
+      <div class="param-row" style="margin-bottom: 8px;">
+        <span class="param-label" style="color: var(--color-blue-text);">Hız Ver (Vx, Vy)</span>
+        <div style="display: flex; gap: 4px;">
+          <input type="number" id="col-sel-vx" class="ai-input" placeholder="X" style="width: 50%; padding: 4px;">
+          <input type="number" id="col-sel-vy" class="ai-input" placeholder="Y" style="width: 50%; padding: 4px;">
+        </div>
+      </div>
+
+      <div class="param-row" style="margin-bottom: 8px;">
+        <span class="param-label" style="color: var(--color-blue-text);">Konum (X, Y)</span>
+        <div style="display: flex; gap: 4px;">
+          <input type="number" id="col-sel-posx" class="ai-input" placeholder="X" style="width: 50%; padding: 4px;">
+          <input type="number" id="col-sel-posy" class="ai-input" placeholder="Y" style="width: 50%; padding: 4px;">
+        </div>
+      </div>
+
+      <div class="param-row" style="margin-bottom: 8px;">
+        <span class="param-label" style="color: var(--color-blue-text);">Açı (Derece)</span>
+        <input type="number" id="col-sel-angle" class="ai-input" placeholder="Örn: 45" style="padding: 4px; margin-bottom: 4px;">
+      </div>
+
+      <div class="param-row" style="margin-bottom: 12px;">
+        <span class="param-label" style="color: var(--color-blue-text);">Ani Kuvvet (Fx, Fy)</span>
+        <div style="display: flex; gap: 4px; margin-bottom: 4px;">
+          <input type="number" id="col-sel-fx" class="ai-input" placeholder="X" style="width: 50%; padding: 4px;">
+          <input type="number" id="col-sel-fy" class="ai-input" placeholder="Y" style="width: 50%; padding: 4px;">
+        </div>
+        <button class="btn btn-start" id="col-sel-apply" style="padding: 6px; font-size: 11px;">Uygula</button>
+      </div>
+
+      <div class="param-row" id="col-sel-explode-wrap" style="margin-top: 12px; border-top: 1px solid var(--color-blue); padding-top: 12px;">
+        <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
+          <span class="param-label" style="color: var(--color-blue-text);">Patlama Kütle Oranı</span>
+          <span class="param-val" id="col-exp-ratio-val">50% - 50%</span>
+        </div>
+        <input type="range" id="col-exp-ratio" min="10" max="90" step="10" value="50" style="margin-bottom: 8px; width: 100%;">
+        <button class="btn" id="col-sel-explode" style="padding: 6px; font-size: 11px; background: var(--color-coral); color: white; border: none; width: 100%;">💥 Patlat (Momentum Korunumlu)</button>
+      </div>
+    </div>
+    
+    <div class="section-label" style="margin-top: 16px;">Sistem Enerjisi</div>
+    <div style="background: var(--color-bg-tertiary); padding: 8px; border-radius: var(--radius-sm); margin-bottom: 12px;">
+      <div style="display: flex; gap: 8px; font-size: 10px; margin-bottom: 4px; justify-content: center;">
+        <span style="color: #3b82f6;">■ Kinetik</span>
+        <span style="color: #22c55e;">■ Potansiyel</span>
+        <span style="color: #f97316;">■ Mekanik (Toplam)</span>
+      </div>
+      <div style="height: 100px; width: 100%; position: relative;">
+        <canvas id="col-energy-chart" style="width: 100%; height: 100%; display: block;"></canvas>
+      </div>
+    </div>
+
+    <div class="theory-box" style="margin-top: 20px;">
+      Matter.js fizik motoru aktiftir. Fare ile nesneleri sürükleyebilirsiniz. Tıklayarak seçtiğiniz cisme sabitleme, hız, kuvvet veya patlama verebilirsiniz.
+    </div>
+  </div>
+
+  <div class="canvas-area" id="col-canvas-container" style="padding: 0; background-color: var(--color-bg);">
+  </div>
+</div>

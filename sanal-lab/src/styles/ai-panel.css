@@ -1,0 +1,179 @@
+/* =============================================
+   ai-panel.css — AI Teacher panel styles
+   ============================================= */
+
+.ai-panel {
+  width: 280px;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-bg-secondary);
+  border-left: 1px solid var(--color-border);
+  flex-shrink: 0;
+  box-shadow: -4px 0 15px rgba(0,0,0,0.03);
+  z-index: 5;
+}
+
+.ai-header {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text);
+  letter-spacing: 0.5px;
+  flex-shrink: 0;
+  background: var(--color-bg);
+}
+
+.ai-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--color-border-mid);
+  box-shadow: 0 0 0 2px var(--color-bg);
+}
+
+.ai-dot.active {
+  background: var(--color-green);
+  box-shadow: 0 0 0 2px var(--color-green-bg), 0 0 8px var(--color-green);
+}
+
+.ai-soon {
+  margin-left: auto;
+  font-size: 11px;
+  padding: 4px 10px;
+  border-radius: var(--radius-lg);
+  background: var(--color-amber-bg);
+  color: var(--color-amber-text);
+  border: 1px solid var(--color-amber);
+  font-weight: 500;
+}
+
+.ai-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 24px;
+  opacity: 0.7;
+  overflow-y: auto;
+}
+
+/* Active AI mode */
+.ai-body.active {
+  opacity: 1;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 12px;
+}
+
+.ai-icon {
+  font-size: 36px;
+  line-height: 1;
+  filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1));
+}
+
+.ai-desc {
+  font-size: 13px;
+  color: var(--color-text-muted);
+  text-align: center;
+  line-height: 1.6;
+}
+
+/* Chat messages (future use) */
+.ai-message {
+  width: 100%;
+  padding: 12px 16px;
+  border-radius: var(--radius-lg);
+  font-size: 13px;
+  line-height: 1.6;
+  box-shadow: var(--shadow-sm);
+}
+
+.ai-message.assistant {
+  background: var(--color-bg);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  border-bottom-left-radius: 4px;
+}
+
+.ai-message.user {
+  background: var(--color-blue);
+  color: #fff;
+  border: none;
+  border-bottom-right-radius: 4px;
+  align-self: flex-end;
+  max-width: 90%;
+}
+
+/* --- Footer / Input --- */
+.ai-footer {
+  padding: 16px;
+  border-top: 1px solid var(--color-border);
+  flex-shrink: 0;
+  background: var(--color-bg);
+}
+
+.ai-input-row {
+  display: flex;
+  gap: 10px;
+  background: var(--color-bg-secondary);
+  padding: 6px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border);
+  transition: all 0.2s ease;
+}
+
+.ai-input-row:focus-within {
+  border-color: var(--color-blue);
+  box-shadow: 0 0 0 3px var(--color-blue-bg);
+  background: var(--color-bg);
+}
+
+.ai-input {
+  flex: 1;
+  padding: 8px 12px;
+  font-size: 13px;
+  font-family: inherit;
+  border: none;
+  background: transparent;
+  color: var(--color-text);
+  outline: none;
+}
+
+.ai-input::placeholder {
+  color: var(--color-text-faint);
+}
+
+.ai-input:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.ai-send {
+  padding: 8px 16px;
+  font-size: 14px;
+  font-family: inherit;
+  font-weight: 600;
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--color-blue);
+  color: #fff;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.ai-send:hover:not(:disabled) {
+  background: var(--color-blue-text);
+  transform: translateY(-1px);
+}
+
+.ai-send:disabled {
+  background: var(--color-bg-tertiary);
+  color: var(--color-text-faint);
+  cursor: not-allowed;
+}

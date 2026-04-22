@@ -1,0 +1,227 @@
+/* =============================================
+   layout.css — Main page layout
+   ============================================= */
+
+.lab-wrap {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  border: none;
+  overflow: hidden;
+  background: var(--color-bg);
+}
+
+/* --- Header --- */
+.lab-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 20px;
+  border-bottom: 1px solid var(--color-border);
+  background: rgba(var(--color-bg-secondary-rgb), 0.8);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  flex-shrink: 0;
+  box-shadow: var(--shadow-sm);
+  z-index: 10;
+}
+
+.lab-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-text);
+  letter-spacing: 0.5px;
+}
+
+.branch-badge {
+  margin-left: auto;
+  font-size: 12px;
+  padding: 4px 12px;
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-secondary);
+  color: var(--color-text-muted);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-sm);
+}
+
+/* --- Theme Toggle Button --- */
+.theme-toggle {
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-secondary);
+  font-size: 16px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.theme-toggle:hover {
+  background: var(--color-bg-tertiary);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+/* --- Hamburger (Mobile Nav Toggle) --- */
+.nav-hamburger {
+  display: none; /* Only visible on mobile */
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-secondary);
+  font-size: 18px;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+  color: var(--color-text);
+}
+
+.nav-hamburger:hover {
+  background: var(--color-bg-tertiary);
+}
+
+/* --- Body --- */
+.lab-body {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+  background: var(--color-bg);
+}
+
+/* --- Experiment Area --- */
+.experiment-area {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+/* --- Loading State --- */
+.loading-state {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 40px;
+  opacity: 0.6;
+}
+
+.loading-spinner {
+  width: 32px;
+  height: 32px;
+  border: 3px solid var(--color-border);
+  border-top-color: var(--color-blue);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.loading-text {
+  font-size: 13px;
+  color: var(--color-text-muted);
+  letter-spacing: 0.5px;
+}
+
+/* --- Responsive --- */
+@media (max-width: 768px) {
+  .lab-body {
+    flex-direction: column;
+  }
+
+  /* Show hamburger */
+  .nav-hamburger {
+    display: flex;
+  }
+
+  /* Nav as slide-in overlay on mobile */
+  .lab-nav {
+    position: fixed;
+    top: 0;
+    left: -280px;
+    width: 260px;
+    height: 100vh;
+    z-index: 100;
+    transition: left 0.3s ease;
+    box-shadow: none;
+  }
+
+  .lab-nav.open {
+    left: 0;
+    box-shadow: var(--shadow-lg), 0 0 0 100vw rgba(0,0,0,0.3);
+  }
+
+  /* Controls sidebar stacks vertically */
+  .sim-row {
+    flex-direction: column !important;
+  }
+
+  .controls {
+    width: 100% !important;
+    border-right: none !important;
+    border-bottom: 0.5px solid var(--color-border);
+    max-height: 200px;
+    overflow-y: auto;
+  }
+
+  .canvas-area {
+    min-height: 300px;
+  }
+
+  /* AI panel */
+  .ai-panel {
+    width: 100% !important;
+    height: 200px;
+    border-left: none !important;
+    border-top: 0.5px solid var(--color-border);
+  }
+
+  /* Data row */
+  .data-row {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+
+  /* Graph row */
+  .graph-row {
+    flex-direction: column;
+  }
+
+  .formula-area {
+    width: 100% !important;
+    border-right: none !important;
+    border-top: 0.5px solid var(--color-border);
+  }
+
+  /* Hide branch badge on small screens */
+  .branch-badge {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .lab-header {
+    padding: 10px 12px;
+    gap: 8px;
+  }
+
+  .exp-badge {
+    font-size: 11px;
+    padding: 3px 8px;
+  }
+
+  .lab-title {
+    font-size: 13px;
+  }
+}
