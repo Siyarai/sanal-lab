@@ -32,6 +32,7 @@ AI teacher integration with Socratic guidance is planned.
 - 📱 **Responsive** — Mobile-friendly layout, hamburger menu
 - ⚡ **Error handling** — User feedback on fetch errors
 - 🧹 **Memory management** — Full cleanup on experiment transitions (event listeners, RAF, etc.)
+- ⏱️ **Time controls** — Play, pause, forward/rewind, speed adjustment
 
 ### Project Structure
 
@@ -131,12 +132,12 @@ Sokratik yöntemle rehberlik eden AI öğretmen entegrasyonu planlanmaktadır.
 | `electric-circuit` | Elektrik Devresi | Fizik — Elektrik | ✅ Hazır |
 
 ### Özellikler
-
 - 🎨 **Açık/Koyu tema** — Otomatik sistem tercihi + manuel toggle
 - 🔗 **URL routing** — `#free-fall`, `#collisions`, `#electric-circuit` hash desteği
 - 📱 **Responsive** — Mobil uyumlu layout, hamburger menü
 - ⚡ **Hata yönetimi** — Fetch hatalarında kullanıcıya geri bildirim
 - 🧹 **Bellek yönetimi** — Deney geçişlerinde tam temizlik (event listener, RAF, vb.)
+- ⏱️ **Zaman kontrolü** — Oynat, durdur, ileri/geri sar, hız ayarı
 
 ### Proje Yapısı
 
